@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cloudflare Email Routing</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      width: 260px;
+      padding: 16px;
+      color: #1a1a1a;
+      background: #fff;
+    }
+
+    .logo-banner {
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .logo-banner img {
+      height: 28px;
+      display: block;
+    }
+
+    .field {
+      margin-bottom: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.75rem;
+      color: #666;
+      margin-bottom: 4px;
+    }
+
+    select {
+      width: 100%;
+      padding: 6px 8px;
+      font-size: 0.85rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      background: #fff;
+      color: #1a1a1a;
+    }
+
+    select:disabled { background: #f4f4f5; color: #999; }
+
+    .alias-composer {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .alias-composer input[type="text"] {
+      flex: 1;
+      min-width: 0;
+      padding: 6px 8px;
+      font-size: 0.85rem;
+      font-family: monospace;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      color: #1a1a1a;
+      background: #fff;
+    }
+
+    .alias-composer input[type="text"]:focus {
+      outline: none;
+      border-color: #0060df;
+      box-shadow: 0 0 0 2px rgba(0, 96, 223, 0.15);
+    }
+
+    .alias-at {
+      font-size: 0.85rem;
+      color: #666;
+      flex-shrink: 0;
+    }
+
+    .alias-composer select {
+      width: auto;
+      max-width: 48%;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 4px;
+      padding: 9px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      background: #0060df;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover:not(:disabled) { background: #003eaa; }
+    button:disabled { background: #999; cursor: default; }
+
+    #result {
+      margin-top: 12px;
+      font-size: 0.8rem;
+    }
+
+    #alias {
+      word-break: break-all;
+      font-family: monospace;
+      font-size: 0.85rem;
+      background: #f4f4f5;
+      border-radius: 4px;
+      padding: 6px 8px;
+      margin-bottom: 6px;
+      display: none;
+    }
+
+    #status { min-height: 1em; }
+    #status.ok  { color: #2a7a3b; }
+    #status.err { color: #c0392b; }
+
+    #no-key {
+      font-size: 0.85rem;
+      color: #555;
+      display: none;
+    }
+
+    #no-key a { color: #0060df; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="logo-banner">
+    <img src="icons/logo.svg" alt="Cloudflare Email Routing" />
+  </div>
+
+  <div id="no-key">
+    No API key set. <a id="open-options">Open options</a> to add one.
+  </div>
+
+  <div id="main" style="display:none">
+    <div class="field">
+      <label for="real-email">Forward to</label>
+      <select id="real-email" disabled><option>Loading…</option></select>
+    </div>
+
+    <div class="field">
+      <label>Alias</label>
+      <div class="alias-composer">
+        <input type="text" id="alias-local" spellcheck="false" autocomplete="off" />
+        <span class="alias-at">@</span>
+        <select id="alias-domain" disabled><option>Loading…</option></select>
+      </div>
+    </div>
+
+    <button id="generate">Generate &amp; Copy</button>
+    <a id="manage-link" href="#" target="_blank" rel="noopener noreferrer"
+       style="display:block;margin-top:8px;font-size:0.75rem;color:#0060df;text-align:right;">
+      Manage aliases →
+    </a>
+
+    <div id="result">
+      <div id="status"></div>
+    </div>
+  </div>
+
+  <script src="words.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

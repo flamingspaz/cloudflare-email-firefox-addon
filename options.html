@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cloudflare Email Routing Options</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 480px;
+      margin: 32px auto;
+      padding: 0 16px;
+      color: #1a1a1a;
+      background: #fff;
+    }
+
+    h1 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    label a {
+      font-weight: 400;
+      color: #0060df;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 8px 10px;
+      font-size: 0.95rem;
+      font-family: monospace;
+      border: 1px solid #bbb;
+      border-radius: 4px;
+      outline: none;
+    }
+
+    input[type="text"]:focus {
+      border-color: #0060df;
+      box-shadow: 0 0 0 2px rgba(0, 96, 223, 0.2);
+    }
+
+    button {
+      margin-top: 14px;
+      padding: 8px 22px;
+      font-size: 0.95rem;
+      background: #0060df;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #003eaa;
+    }
+
+    button:disabled {
+      background: #999;
+      cursor: default;
+    }
+
+    #status {
+      margin-top: 12px;
+      font-size: 0.875rem;
+      min-height: 1.2em;
+    }
+
+    #status.ok  { color: #2a7a3b; }
+    #status.err { color: #c0392b; }
+  </style>
+</head>
+<body>
+  <h1>Cloudflare Email Routing</h1>
+
+  <label for="apiKey">
+    Cloudflare API Token
+    (<a href="https://dash.cloudflare.com/profile/api-tokens" target="_blank" rel="noopener noreferrer">create one here</a>)
+  </label>
+  <input
+    type="text"
+    id="apiKey"
+    placeholder="Paste your Cloudflare API token"
+    spellcheck="false"
+    autocomplete="off"
+  />
+  <p style="margin-top:8px;font-size:0.8rem;color:#666;">
+    Token needs four permissions:<br>
+    &bull; <strong>Zone &gt; Zone Settings &gt; Read</strong><br>
+    &bull; <strong>Zone &gt; Zone &gt; Read</strong><br>
+    &bull; <strong>Zone &gt; Email Routing Rules &gt; Edit</strong><br>
+    &bull; <strong>Account &gt; Email Routing Addresses &gt; Read</strong>
+  </p>
+
+  <button id="save">Save</button>
+  <div id="status" role="status" aria-live="polite"></div>
+
+  <script src="options.js"></script>
+</body>
+</html>
